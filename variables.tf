@@ -97,6 +97,12 @@ variable "lb_controller_chart_version" {
   default     = "3.6.3"
 }
 
+variable "lb_controller_default_tags" {
+  description = "Tags the AWS Load Balancer Controller adds to every load balancer, target group, listener and security group it manages (chart value defaultTags). Empty = none."
+  type        = map(string)
+  default     = {}
+}
+
 variable "autoscaler_initial_node_group_backoff_duration" {
   description = "How long cluster-autoscaler waits before retrying a node group whose scale-up failed (e.g. InsufficientInstanceCapacity)"
   type        = string
