@@ -256,6 +256,14 @@ resource "helm_release" "aws_load_balancer_controller" {
   namespace  = var.namespace
   version    = var.lb_controller_chart_version
 
+  # defaultTags: tags the controller puts on every ALB/NLB, target group,
+  # listener and its security groups. Provider default_tags never reach these
+  # (Kubernetes creates them). Passed as values, not set, because tag keys may
+  # contain dots (e.g. business.costCenter.id).
+  values = length(var.lb_controller_default_tags) > 0 ? [yamlencode({
+    defaultTags = var.lb_controller_default_tags
+  })] : []
+
   # Helm 3.x syntax - set as list
   set = concat([
     {
